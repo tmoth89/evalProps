@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Construction cost reference observation",
+  "type": "object",
+  "required": ["source_id", "observation_id", "metric", "value", "unit", "period", "geography_level", "geography_id", "retrieved_at"],
+  "properties": {
+    "source_id": {"type": "string"},
+    "observation_id": {"type": "string"},
+    "metric": {"type": "string", "description": "For example, authorized_units_5plus, permit_valuation_5plus, PPI index, or RPP."},
+    "value": {"type": ["number", "null"]},
+    "unit": {"type": "string"},
+    "period": {"type": "string", "description": "ISO year, month, or date range."},
+    "geography_level": {"type": "string", "enum": ["US", "region", "division", "state", "CBSA", "county", "place", "project", "unknown"]},
+    "geography_id": {"type": "string"},
+    "geography_name": {"type": ["string", "null"]},
+    "structure_type": {"type": ["string", "null"]},
+    "cost_scope": {"type": ["string", "null"], "description": "Hard cost, total development, permit valuation, index, or other; do not infer."},
+    "area_basis": {"type": ["string", "null"], "description": "Gross, net, living area, not applicable, or unknown."},
+    "currency": {"type": ["string", "null"]},
+    "dollar_year": {"type": ["integer", "null"]},
+    "reported_or_imputed": {"type": ["string", "null"]},
+    "source_file": {"type": ["string", "null"]},
+    "source_url": {"type": "string"},
+    "retrieved_at": {"type": "string", "format": "date-time"},
+    "notes": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,6 @@
+group_id,group_name,source_ids,primary_use,do_not_use_as
+project_cost_examples,Selected project cost observations,NYSERDA_BOE,Project-level examples with building attributes; compare definitions and estimates,National representative hard-cost benchmark
+national_cost_trend,National multifamily cost escalation,CENSUS_MF_CPI,Time adjustment and broad escalation context,Project-level current-dollar estimate without a baseline
+project_universe_context,Project and building attributes,HUD_LIHTC,Affordable project matching and cohort context,Construction cost evidence
+permit_activity_context,Permits and permit valuation,CENSUS_BPS,Supply activity and authorized-value context,Final construction cost
+regional_price_context,Regional price levels,BEA_RPP,Regional context,Construction-specific location factor

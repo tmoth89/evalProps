@@ -1,0 +1,36 @@
+description: US multifamily construction cost reasoning benchmark
+
+prompts:
+  - |-
+    {{prompt}}
+
+    Evidence available for this task:
+    {{context}}
+
+providers:
+  - id: ollama:chat:qwen3:4b
+    label: qwen3:4b (local)
+    config:
+      temperature: 0
+      num_predict: 768
+      think: false
+      keep_alive: 0
+  - id: ollama:chat:gemma3:4b
+    label: gemma3:4b (local)
+    config:
+      temperature: 0
+      num_predict: 768
+      keep_alive: 0
+  - id: ollama:chat:llama3.2:3b
+    label: llama3.2:3b (local)
+    config:
+      temperature: 0
+      num_predict: 768
+      keep_alive: 0
+
+tests: file://promptfoo_tests.jsonl
+
+defaultTest:
+  assert:
+    - type: python
+      value: file://promptfoo_assert.py
